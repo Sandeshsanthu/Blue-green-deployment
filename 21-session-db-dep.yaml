@@ -1,11 +1,10 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: session-db
+  namespace: sock-shop
   labels:
     name: session-db
-  namespace: sock-shop
 spec:
   replicas: 1
   selector:
@@ -18,20 +17,21 @@ spec:
       annotations:
         prometheus.io.scrape: "false"
     spec:
+      nodeSelector:
+        beta.kubernetes.io/os: linux
       containers:
       - name: session-db
         image: redis:alpine
         ports:
         - name: redis
           containerPort: 6379
+        volumeMounts:
+        - name: redis-data
+          mountPath: /data
         securityContext:
           capabilities:
-            drop:
-              - all
-            add:
-              - CHOWN
-              - SETGID
-              - SETUID
-          readOnlyRootFilesystem: true
-      nodeSelector:
-        beta.kubernetes.io/os: linux
+            drop: [ "all" ]
+            add: [ "CHOWN", "SETGID", "SETUID" ]
+      volumes:
+      - name: redis-data
+        emptyDir: {}
