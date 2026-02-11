@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 01-carts-dep.yaml
+  - 05-catalogue-dep.yaml
+  - 09-front-end-dep.yaml
+  - 11-orders-dep.yaml
+  - 15-payment-dep.yaml
+  - 23-shipping-dep.yaml
+  - 25-user-dep.yaml
